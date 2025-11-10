@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Mijn Weekmenu</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+  <!-- Navigatie -->
+  <header>
+    <nav>
+      <div class="nav-left">
+        <a href="homepage.html">
+          <img src="/Fotos/logo_.png" alt="Mijn Weekmenu Logo" class="logo">
+        </a>
+        
+      </div>
+      <ul class="nav-right">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="index.html">Planner</a></li>
+        <li><a href="overons.html">Over Ons</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Hero sectie -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Contact</h1>
+      <p>We horen graag van je! Heb je vragen, suggesties of feedback? Vul het formulier hieronder in.</p>
+    </div>
+  </section>
+
+  <!-- Contact formulier -->
+  <section class="contact-section">
+    <div class="contact-container">
+      <form class="contact-form">
+        <h2>Stuur ons een bericht</h2>
+
+        <label for="name">Naam</label>
+        <input type="text" id="name" name="name" placeholder="Jouw naam" required>
+
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" name="email" placeholder="Jouw e-mailadres" required>
+
+        <label for="message">Bericht</label>
+        <textarea id="message" name="message" rows="5" placeholder="Schrijf hier je bericht..." required></textarea>
+
+        <button type="submit">Verstuur</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Contactgegevens</h3>
+        <p><strong>E-mail:</strong> info@mijnweekmenu.nl</p>
+        <p><strong>Telefoon:</strong> +31 6 12345678</p>
+        <p><strong>Adres:</strong><br> Maaltijdstraat 12<br> 1011 AB Amsterdam</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <!-- Links: logo & copyright -->
+      <div class="footer-left">
+        <img src="/Fotos/logo_.png" alt="Mijn Weekmenu Logo" class="footer-logo">
+        <p>© 2025 Mijn Weekmenu</p>
+        <p>Gemaakt met liefde voor eten 🍲</p>
+      </div>
+  
+      <!-- Midden: pagina-links -->
+      <div class="footer-center">
+        <h4>Pagina's</h4>
+        <ul class="footer-links">
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="index.html">Planner</a></li>
+          <li><a href="Overons.html">Over Ons</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+  
+      <!-- Rechts: sociale iconen -->
+      <div class="footer-right">
+        <h4>Volg ons</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><img src="/Fotos/facebook.png" alt="Facebook"></a>
+          <a href="#" aria-label="Instagram"><img src="/Fotos/instagram.png" alt="Instagram"></a>
+          <a href="#" aria-label="Pinterest"><img src="/Fotos/pinterest.png" alt="Pinterest"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Feature sectie zichtbaar bij scroll
+      const features = document.querySelector('.features');
+      if (features) {
+        function checkVisibility() {
+          const rect = features.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+          if (rect.top <= windowHeight * 0.8 && rect.bottom >= 0) {
+            features.classList.add('visible');
+          } else {
+            features.classList.remove('visible');
+          }
+        }
+        window.addEventListener('scroll', checkVisibility);
+        checkVisibility();
+      }
+    
+      // Hamburger menu toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navRight = document.querySelector(".nav-right");
+    
+      // overlay maken
+      const overlay = document.createElement("div");
+      document.body.appendChild(overlay);
+    
+      function toggleMenu(open) {
+        const willOpen = open === undefined ? !navRight.classList.contains("active") : !!open;
+        if (willOpen) {
+          navRight.classList.add("active");
+          hamburger.classList.add("active");
+          overlay.classList.add("active"); 
+        } else {
+          navRight.classList.remove("active");
+          hamburger.classList.remove("active");
+          overlay.classList.remove("active");
+        }
+      }
+    
+      if (hamburger && navRight) {
+        hamburger.addEventListener("click", () => toggleMenu());
+      }
+    
+      // klik overlay sluit menu
+      overlay.addEventListener("click", () => toggleMenu(false));
+    });
+    </script>
+    
+
+
+</body>
+</html>
